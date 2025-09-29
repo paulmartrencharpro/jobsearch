@@ -17,7 +17,7 @@ def match_whole_words(words, text):
     return any(re.search(rf'\b{re.escape(word)}\b', text) for word in words)
 
 def filterout_jobs(jobs : List[JobDescription]) -> List[JobDescription]:
-    job_filter = ["marketing", "communication", "community", "content", "digital", "Responsable contenu", "business development", "experience", "social media", "Digital Acquisition", "brand", "ppc", "seo", "sea", "ads", "user acquisition", "adops", "consultant"]
+    job_filter = ["marketing", "communication", "community", "content", "digital", "Responsable contenu", "business development", "experience", "social media", "Digital Acquisition", "brand", "ppc", "seo", "sea", "ads", "user acquisition", "adops", "consultant", "account manager"]
     job_filter_negative = ["stage", "stagiaire", "alternant", "alternance", "intern", "internship", "apprenti"]
     selected_jobs : List[JobDescription] = []
     for job in jobs:
