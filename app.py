@@ -123,3 +123,4 @@ if __name__ == "__main__":
         print("Stats:")
         for platform, count in sorted_counts.items():
             print(f"{platform}: {count}")
+
