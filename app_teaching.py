@@ -26,7 +26,7 @@ def localize_if_naive(dt, timezone):
     return dt   
 
 def get_all_jobs():
-    search_terms = ["English teacher", "English instructor", "English tutor", "Professeur d'anglais", "Enseignant d'anglais", "Formateur en anglais"]
+    search_terms = ["English teacher", "Preschool teacher", "Pre-school teacher", "Professeur d'anglais"]
     platforms = ["Indeed", "LinkedIn"]
 
     #Search all
