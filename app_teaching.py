@@ -9,12 +9,13 @@ from ai_manager import get_extra_information
 from send_email import send_mail
 from datetime import datetime, timedelta
 import pytz
+import re
 
 def get_jobs(raw_search_term, platform) -> List[JobDescription]:
     search_term = '"' + raw_search_term + '"'
 
     if platform == "Indeed":
-        return indeed_get_jobs(search_term)
+        return indeed_get_jobs(search_term, "")
     elif platform == "Welcome to the jungle":
         return wtoj_get_jobs(search_term)
     elif platform == "LinkedIn":
@@ -25,6 +26,20 @@ def localize_if_naive(dt, timezone):
         return timezone.localize(dt)
     return dt   
 
+def match_whole_words(words, text):
+    return any(re.search(rf'\b{re.escape(word)}\b', text) for word in words)
+
+def filterout_jobs(jobs : List[JobDescription]) -> List[JobDescription]:
+    job_filter = ["anglais", "professeur", "english", "preschool", "pre-school", "teacher", "prof"]
+    job_filter_negative = ["soutien scolaire", "domicile"]
+    selected_jobs : List[JobDescription] = []
+    for job in jobs:
+        title = job.title.lower()
+        if not match_whole_words(job_filter_negative, title) and match_whole_words(job_filter, title):
+            selected_jobs.append(job)
+    
+    return selected_jobs
+
 def get_all_jobs():
     search_terms = ["English teacher", "Preschool teacher", "Pre-school teacher", "Professeur d'anglais"]
     platforms = ["Indeed", "LinkedIn"]
@@ -34,9 +49,10 @@ def get_all_jobs():
     for search_term in search_terms:
         for platform in platforms:
             jobs : List[JobDescription] = get_jobs(search_term, platform)
-            jobs_found = len(jobs)
+            selected_jobs = filterout_jobs(jobs)
+            jobs_found = len(selected_jobs)
             print(f"Found {jobs_found} jobs for {search_term} on {platform}")
-            all_jobs.extend(jobs)
+            all_jobs.extend(selected_jobs)
     
     #merge
     seen_urls = set()
