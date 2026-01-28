@@ -32,10 +32,11 @@ def match_whole_words(words, text):
 def filterout_jobs(jobs : List[JobDescription]) -> List[JobDescription]:
     job_filter = ["anglais", "professeur", "english", "preschool", "pre-school", "teacher", "prof"]
     job_filter_negative = ["soutien scolaire", "domicile"]
+    company_negative = ["Acadomia", "Anacours", "Complétude"]
     selected_jobs : List[JobDescription] = []
     for job in jobs:
         title = job.title.lower()
-        if not match_whole_words(job_filter_negative, title) and match_whole_words(job_filter, title):
+        if not match_whole_words(job_filter_negative, title) and match_whole_words(job_filter, title) and not match_whole_words(company_negative, job.company):
             selected_jobs.append(job)
     
     return selected_jobs
