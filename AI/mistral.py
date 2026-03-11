@@ -1,4 +1,5 @@
-from mistralai.client import Mistral, SDKError
+from mistralai.client import Mistral
+from mistralai.client.errors import SDKError
 from time import sleep
 import os
 
