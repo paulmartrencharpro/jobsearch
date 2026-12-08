@@ -1,5 +1,6 @@
-mistralai
+pytz
 python-jobspy
 markdownify
 beautifulsoup4
 huggingface_hub
+mistralai
