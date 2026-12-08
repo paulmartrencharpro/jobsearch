@@ -60,7 +60,7 @@ def get_job(job_id) -> JobDescription:
 def _get_jobs(search_term)-> List[JobDescription]:
     jobs = []
 
-    url = "https://candidat.francetravail.fr/offres/recherche?lieux=75D&motsCles=" + search_term.lower().replace(" ", "+") + "&offresPartenaires=true&rayon=20&tri=0"
+    url = "https://candidat.francetravail.fr/offres/recherche?lieux=75D&motsCles=" + search_term.lower().replace("\"", "").replace(" ", "+") + "&offresPartenaires=true&rayon=20&tri=0"
 
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:141.0) Gecko/20100101 Firefox/141.0",

@@ -45,7 +45,7 @@ def filterout_jobs(jobs : List[JobDescription]) -> List[JobDescription]:
     return selected_jobs
 
 def get_all_jobs():
-    search_terms = ["English teacher", "Preschool teacher", "Pre-school teacher", "Professeur d'anglais"]
+    search_terms = ["English teacher", "Preschool teacher", "Pre-school teacher", "Professeur anglais"]
     platforms = ["Indeed", "FranceTravail"]
 
     #Search all
