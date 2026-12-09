@@ -2,8 +2,8 @@ name: Send Teaching Email
 
 on:
   schedule:
-    # Runs every day at 07:30 UTC
-    - cron: '30 7 * * *'
+    # Runs every day at 07:37 UTC
+    - cron: '37 7 * * *'
   workflow_dispatch:  # Allows manual trigger
 
 jobs:
