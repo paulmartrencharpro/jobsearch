@@ -46,7 +46,7 @@ def filterout_jobs(jobs : List[JobDescription]) -> List[JobDescription]:
 
 def get_all_jobs():
     search_terms = ["English teacher", "Preschool teacher", "Pre-school teacher", "Professeur anglais"]
-    platforms = ["Indeed", "FranceTravail"]
+    platforms = ["Indeed", "FranceTravail", "LinkedIn"]
 
     #Search all
     all_jobs : List[JobDescription] = []
@@ -72,10 +72,10 @@ def get_all_jobs():
     for job in unique_jobs:
         job.published_at = localize_if_naive(job.published_at, utc)
 
-    # remove the ones that are more than 1 week old
+    # remove the ones that are more than 2 weeks old
     now = localize_if_naive(datetime.now(), utc)
-    # Calculate the time one week ago
-    one_week_ago = now - timedelta(weeks=1)
+    # Calculate the time 2 weeks ago
+    one_week_ago = now - timedelta(weeks=2)
 
     # Filter the jobs
     filtered_jobs = [job for job in unique_jobs if job.published_at >= one_week_ago]
